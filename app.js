@@ -10,7 +10,7 @@ function load() {
   catch { return defaults(); }
 }
 function defaults() {
-  return { parq:null, nivel:0, nivelDesde:new Date().toISOString(), sesiones:[], caminatas:[], pruebas:[],
+  return { nombre:"", parq:null, nivel:0, nivelDesde:new Date().toISOString(), sesiones:[], caminatas:[], pruebas:[],
            targets:{}, likes:{}, prefs:{voz:true, instr:"completa"}, ultimoRespaldo:null, offlineListo:false };
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -95,7 +95,7 @@ function verHoy() {
   if (!S.ultimoRespaldo || diasDesde(S.ultimoRespaldo) > 30) aviso += `<div class="card"><b>Respaldo del mes</b><p>Tus datos viven solo en este teléfono. Exportá un respaldo desde Ajustes.</p></div>`;
   const pasos = [...ses.warm, ...ses.main, ...ses.cool];
   const minEst = Math.round(estimarSeg(ses) / 60);
-  app.innerHTML = `<h1>Hola, Dany</h1>${path()}${aviso}
+  app.innerHTML = `<h1>Hola${S.nombre ? ", " + S.nombre : ""}</h1>${path()}${aviso}
   <div class="card"><h2>${ses.n}</h2><p>${minEst} min · ${ses.main.length} ejercicios · ${ses.series} series · ${fechaLarga(new Date())}</p>
   <ul class="list">${pasos.map((id, i) => {
     const e = EJERCICIOS[id], tag = i < ses.warm.length ? "Calentar" : i >= ses.warm.length + ses.main.length ? "Estirar" : (e.mode === "reps" ? `${meta(id)} rep` : `${e.t} s`);
@@ -404,7 +404,8 @@ function cargarPrueba() {
 /* ---------- Ajustes ---------- */
 function verAjustes() {
   app.innerHTML = `<h1>Ajustes</h1>
-  <div class="card"><label class="q">Voz de la coach<input type="checkbox" id="av" ${S.prefs.voz ? "checked" : ""}></label>
+  <div class="card"><label class="q">Tu nombre (queda solo en este teléfono)<input type="text" id="anom" value="${S.nombre || ""}" style="width:140px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt)"></label>
+  <label class="q">Voz de la coach<input type="checkbox" id="av" ${S.prefs.voz ? "checked" : ""}></label>
   <label class="q">Instrucciones completas (si no, mínimas)<input type="checkbox" id="ai" ${S.prefs.instr === "completa" ? "checked" : ""}></label>
   <p>Voz en uso: ${voz ? voz.name + " (" + voz.lang + ")" : "la del sistema"}</p>
   <button class="btn sec small" id="prob">Probar voz</button></div>
@@ -413,6 +414,7 @@ function verAjustes() {
   <button class="btn sec small" id="exp">Exportar respaldo</button><button class="btn sec small" id="imp">Importar respaldo</button>
   <button class="btn sec small" id="pq">Repetir cuestionario de salud</button><button class="btn warn small" id="rst">Borrar todo</button></div>
   <p>De a Poco · prototipo. No reemplaza el consejo médico.</p>`;
+  $("#anom").onchange = e => { S.nombre = e.target.value.trim().slice(0, 30); save(); };
   $("#av").onchange = e => { S.prefs.voz = e.target.checked; save(); };
   $("#ai").onchange = e => { S.prefs.instr = e.target.checked ? "completa" : "minima"; save(); };
   $("#prob").onclick = () => di("Prepárate: sentadilla goblet, diez repeticiones. Tres, dos, uno… ¡vamos!");

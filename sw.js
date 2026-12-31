@@ -1,5 +1,5 @@
 // Cache offline de De a Poco. Subí la versión cuando cambies archivos.
-const V = "deapoco-v1";
+const V = "deapoco-v2";
 const ARCHIVOS = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))); self.clients.claim(); });
