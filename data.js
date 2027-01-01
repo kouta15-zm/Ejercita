@@ -58,3 +58,101 @@ const PARQ = [
   "¿Tenés un problema de huesos, articulaciones o músculos que pueda empeorar con la actividad?",
   "¿Algún médico te dijo que solo hagas actividad física supervisada?"
 ];
+
+// Ilustraciones: 1 cuadro (respira) o 2 cuadros (a = inicio, b = final)
+const IMG = {
+"birdDog": [
+"img/birdDog_a.webp",
+"img/birdDog_b.webp"
+],
+"caminataKb": [
+"img/caminataKb.webp"
+],
+"deadBug": [
+"img/deadBug_a.webp",
+"img/deadBug_b.webp"
+],
+"escalon": [
+"img/escalon_a.webp"
+],
+"flexCadera": [
+"img/flexCadera.webp"
+],
+"flexInclinada": [
+"img/flexInclinada_a.webp",
+"img/flexInclinada_b.webp"
+],
+"flexPared": [
+"img/flexPared_a.webp",
+"img/flexPared_b.webp"
+],
+"flexSuelo": [
+"img/flexSuelo_a.webp"
+],
+"gatoCamello": [
+"img/gatoCamello_a.webp",
+"img/gatoCamello_b.webp"
+],
+"goblet": [
+"img/goblet_a.webp",
+"img/goblet_b.webp"
+],
+"hombros": [
+"img/hombros_a.webp",
+"img/hombros_b.webp"
+],
+"isquios": [
+"img/isquios.webp"
+],
+"marcha": [
+"img/marcha_a.webp",
+"img/marcha_b.webp"
+],
+"nino": [
+"img/nino.webp"
+],
+"pecho": [
+"img/pecho.webp"
+],
+"pesoMuerto": [
+"img/pesoMuerto_a.webp",
+"img/pesoMuerto_b.webp"
+],
+"plancha": [
+"img/plancha.webp"
+],
+"planchaLat": [
+"img/planchaLat.webp"
+],
+"planchaRod": [
+"img/planchaRod.webp"
+],
+"press": [
+"img/press_a.webp",
+"img/press_b.webp"
+],
+"puente": [
+"img/puente_a.webp",
+"img/puente_b.webp"
+],
+"remo": [
+"img/remo_a.webp",
+"img/remo_b.webp"
+],
+"sentSilla": [
+"img/sentSilla_a.webp",
+"img/sentSilla_b.webp"
+],
+"swing": [
+"img/swing_a.webp",
+"img/swing_b.webp"
+],
+"tijera": [
+"img/tijera_a.webp",
+"img/tijera_b.webp"
+],
+"zancada": [
+"img/zancada_a.webp",
+"img/zancada_b.webp"
+]
+};

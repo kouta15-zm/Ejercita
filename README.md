@@ -11,9 +11,11 @@ Prototipo navegable de la app de ejercicio. PWA sin login: los datos quedan en e
 - **Progreso**: minutos semanales hacia 150, racha semanal, criterios para subir de nivel, prueba mensual, historial y respaldo.
 - Offline con service worker y aviso "Lista para usar sin internet".
 
-Voz: por ahora la del navegador (Web Speech API, prefiere es-AR). Los audios de Piper y los videos propios van en una fase siguiente; el círculo del centro es el espacio reservado para el video.
+Voz: audios pregrabados con Piper y la voz "Daniela" (es-AR), entrenada con OpenSLR 61 (CC BY-SA 4.0). Están en `audio/`; para regenerarlos se usa la lista de frases de `data.js`.
+Ilustraciones: personaje propio en `img/` (1 o 2 cuadros por ejercicio, se animan con transiciones). Manifiesto en `IMG` dentro de `data.js`.
+Menú: reto por días por nivel, racha semanal con 2 comodines al mes, "la vez pasada" y transiciones entre pantallas (View Transitions).
 
 ## Publicar
-Settings → Pages → Deploy from a branch → `main` / root. (En repos privados, GitHub Pages requiere plan Pro.)
+Publicada en la organización Ejerzita (repo ejerzita.github.io).
 
 Editá ejercicios y sesiones en `data.js`. Al cambiar archivos, subí la versión en `sw.js`.
