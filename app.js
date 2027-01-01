@@ -350,7 +350,7 @@ function cierre() {
   let esf = null, dolor = T.dolor === "articular" ? "articular" : T.dolor === "leve" ? "leve" : "no";
   const ids = [...new Set(T.hecho.filter(h => h.bloque === "Principal").map(h => h.id))];
   transicion(() => {
-    app.innerHTML = `<div class="tr cierre"><div class="hero"><img src="img/coach.webp" alt=""><div><h1>Sesión hecha</h1><p>${min} min · ${hechos} ejercicios</p></div></div>
+    app.innerHTML = `<div class="tr cierre"><div class="hero"><img src="img/coach.webp" alt=""><div><h1>Sesión hecha</h1><p>${min} min · ${hechos} ${hechos === 1 ? "ejercicio completado" : "ejercicios completados"}</p></div></div>
     <div class="card"><h2>¿Cómo te sentiste?</h2><p>1 muy fácil · 3 puedo hablar pero me cuesta un poco · 5 al límite</p>
     <div class="faces">${CARITAS.map((f, i) => `<button data-e="${i+1}">${f}</button>`).join("")}</div></div>
     <div class="card"><h2>¿Algo dolió?</h2><div class="chips">${[["no","No"],["leve","Molestia leve"],["articular","Articulación"]].map(([k, t]) => `<button data-p="${k}" class="${dolor === k ? "sel" : ""}">${t}</button>`).join("")}</div></div>
